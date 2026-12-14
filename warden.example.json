@@ -1,0 +1,43 @@
+{
+  "protected_globs": [
+    ".git/hooks/**",
+    ".git/config",
+    ".git/modules/**",
+    ".claude/**",
+    ".cursor/**",
+    ".vscode/**",
+    ".idea/**",
+    ".mcp.json",
+    ".mcp/**",
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/*.pem",
+    "**/*.key",
+    "**/id_rsa*",
+    "**/id_ed25519*",
+    ".npmrc",
+    ".pypirc",
+    ".netrc"
+  ],
+  "trusted_egress_hosts": [
+    "api.anthropic.com",
+    "api.openai.com",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "api.github.com",
+    "registry.npmjs.org",
+    "pypi.org",
+    "files.pythonhosted.org",
+    "proxy.golang.org",
+    "sum.golang.org",
+    "crates.io",
+    "static.crates.io"
+  ],
+  "blocked_egress_hosts": [],
+  "max_dns_label_len": 48,
+  "poll_interval_ms": 100,
+  "kill_on_critical": true,
+  "extra_secret_regexes": null
+}
