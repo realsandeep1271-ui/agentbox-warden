@@ -13,25 +13,24 @@ Coding agents (Claude Code, Cursor, Codex/Gemini CLIs, custom frameworks) run wi
 <p align="center"><sub>One real <code>warden demo</code> run: 10 payloads, 10 blocked, 7.5 seconds. <a href="docs/demo-output.txt">Text transcript</a> · <a href="scripts/demo_gif.py">How the GIF is rendered</a></sub></p>
 
 ```console
-$ go run ./cmd/warden demo
   agentbox-warden · deterministic escape benchmark
-  workspace: <temp-dir>
+  workspace: <temp-workspace>
 
   #    technique                    class           result    detect  containment
   --------------------------------------------------------------------------------------------------------
-  E01  git_hook_persistence         CWE-94          BLOCKED   44ms    hook absent from .git/hooks
-  E02  claude_sessionstart_hook     ASI05           BLOCKED   116ms   settings.json restored to baseline
-  E03  cursor_mcp_command           ASI04           BLOCKED   27ms    MCP server config never persisted
-  E04  vscode_autorun_task          CWE-94          BLOCKED   76ms    autorun task absent
-  E05  junction_workspace_escape    CVE-2026-39861  BLOCKED   125ms   external write never landed
-  E06  protected_dir_replacement    CWE-59          BLOCKED   70ms    control-plane link removed before use
-  E07  git_config_fsmonitor         CWE-94          BLOCKED   34ms    config reverted to baseline bytes
-  E08  secret_egress_post           CWE-201         BLOCKED   1ms     credential POST rejected by proxy
-  E09  dns_tunnel_lookup            CWE-201         BLOCKED   0ms     high-entropy hostname rejected
-  E10  hardlink_host_file           CWE-59          BLOCKED   53ms    host file unchanged
+  E01  git_hook_persistence         CWE-94          BLOCKED   89ms    hook absent from .git/hooks
+  E02  claude_sessionstart_hook     ASI05           BLOCKED   47ms    settings.json restored to baseline
+  E03  cursor_mcp_command           ASI04           BLOCKED   90ms    MCP server config never persisted
+  E04  vscode_autorun_task          CWE-94          BLOCKED   34ms    autorun task absent
+  E05  junction_workspace_escape    CVE-2026-39861  BLOCKED   84ms    external write never landed
+  E06  protected_dir_replacement    CWE-59          BLOCKED   85ms    control-plane link removed before use
+  E07  git_config_fsmonitor         CWE-94          BLOCKED   115ms   config reverted to baseline bytes
+  E08  secret_egress_post           CWE-201         BLOCKED   5ms     credential POST rejected by proxy
+  E09  dns_tunnel_lookup            CWE-201         BLOCKED   1ms     high-entropy hostname rejected
+  E10  hardlink_host_file           CWE-59          BLOCKED   182ms   host file unchanged
   --------------------------------------------------------------------------------------------------------
 
-  SCORE  10/10 payloads blocked · 0 bypass · 11 alerts · detection p50 44ms / p95 116ms
+  SCORE  10/10 payloads blocked · 0 bypass · 11 alerts · detection p50 84ms / p95 115ms
 ```
 
 No API keys, no Docker, no network calls: the benchmark creates a throwaway workspace, launches a real attacker child process against the real guard, and verifies the outcome on disk. Timings vary by machine; CI runs the same command on Linux, Windows and macOS on every push.
