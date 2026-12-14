@@ -1,6 +1,6 @@
-bin/
-warden
-warden.exe
+/bin/
+/warden
+/warden.exe
 .warden/
 dist/
 *.test
