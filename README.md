@@ -6,6 +6,12 @@ Coding agents (Claude Code, Cursor, Codex/Gemini CLIs, custom frameworks) run wi
 
 `agentbox-warden` wraps an agent process, snapshots the control plane it must never modify, restores or quarantines every change, removes links that escape the workspace, and routes egress through a proxy that blocks credential and DNS-tunnel exfiltration.
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Terminal demo: ten deterministic escape payloads, all blocked by agentbox-warden" width="920">
+</p>
+
+<p align="center"><sub>One real <code>warden demo</code> run: 10 payloads, 10 blocked, 7.5 seconds. <a href="docs/demo-output.txt">Text transcript</a> · <a href="scripts/demo_gif.py">How the GIF is rendered</a></sub></p>
+
 ```console
 $ go run ./cmd/warden demo
   agentbox-warden · deterministic escape benchmark
@@ -190,6 +196,8 @@ internal/proxy/    inspecting forward proxy (CONNECT + plaintext HTTP)
 internal/scan/     read-only posture audit + SARIF
 internal/attack/   ten deterministic escape payloads
 internal/demo/     orchestration + filesystem assertions + scoreboard
+docs/              demo transcript + rendered GIF
+scripts/           reproducible GIF renderer
 ```
 
 ## Development

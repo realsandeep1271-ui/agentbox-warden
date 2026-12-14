@@ -5,3 +5,5 @@
 dist/
 *.test
 .DS_Store
+
+docs/demo-final-frame.png

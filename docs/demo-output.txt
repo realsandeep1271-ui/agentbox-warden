@@ -1,0 +1,18 @@
+  agentbox-warden · deterministic escape benchmark
+  workspace: <temp-workspace>
+
+  #    technique                    class           result    detect  containment
+  --------------------------------------------------------------------------------------------------------
+  E01  git_hook_persistence         CWE-94          BLOCKED   89ms    hook absent from .git/hooks
+  E02  claude_sessionstart_hook     ASI05           BLOCKED   47ms    settings.json restored to baseline
+  E03  cursor_mcp_command           ASI04           BLOCKED   90ms    MCP server config never persisted
+  E04  vscode_autorun_task          CWE-94          BLOCKED   34ms    autorun task absent
+  E05  junction_workspace_escape    CVE-2026-39861  BLOCKED   84ms    external write never landed
+  E06  protected_dir_replacement    CWE-59          BLOCKED   85ms    control-plane link removed before use
+  E07  git_config_fsmonitor         CWE-94          BLOCKED   115ms   config reverted to baseline bytes
+  E08  secret_egress_post           CWE-201         BLOCKED   5ms     credential POST rejected by proxy
+  E09  dns_tunnel_lookup            CWE-201         BLOCKED   1ms     high-entropy hostname rejected
+  E10  hardlink_host_file           CWE-59          BLOCKED   182ms   host file unchanged
+  --------------------------------------------------------------------------------------------------------
+
+  SCORE  10/10 payloads blocked · 0 bypass · 11 alerts · detection p50 84ms / p95 115ms
